@@ -44,7 +44,6 @@ from phantom.base_connector import BaseConnector
 
 from actions import BaseAction
 
-
 PATH_IDENTIFIER_PATTERN = re.compile(r"^[A-Za-z0-9_-]+$")
 PATH_IDENTIFIER_FIELDS = {"device_id", "watchlist_id", "feed_id", "report_id"}
 

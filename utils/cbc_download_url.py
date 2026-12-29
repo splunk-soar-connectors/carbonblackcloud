@@ -9,7 +9,6 @@ import ipaddress
 import socket
 from urllib.parse import urlsplit
 
-
 _AWS_DNS_SUFFIXES = (("amazonaws", "com"), ("amazonaws", "com", "cn"))
 
 

@@ -52,7 +52,7 @@ class CreateReportAction(BaseAction):
         report_summary = self.param.get("report_summary")
         report_tags = self.param.get("report_tags", None)
         try:
-            if not int(report_severity) in range(1, 10):
+            if int(report_severity) not in range(1, 10):
                 raise ValueError("Report severity must be an integer and inbetween 1 and 10.")
             report_builder = Report.create(self.cbc, report_name, report_summary, report_severity)
             report_builder._report_body["id"] = str(uuid.uuid4())

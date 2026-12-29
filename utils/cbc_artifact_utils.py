@@ -13,7 +13,6 @@ import json
 
 import phantom.rules as phantom
 
-
 __version__ = "1.1.1"
 
 STANDARD_CEF_MAPPING = {
@@ -87,7 +86,7 @@ def prepare_artifact(alert, config, container_id=None):
 
     # Standard CEF fields - https://docs.microsoft.com/en-us/azure/sentinel/cef-name-mapping
     artifact["cef"] = dict()
-    for key in STANDARD_CEF_MAPPING.keys():
+    for key in STANDARD_CEF_MAPPING:
         if key in alert.keys():
             for dest in STANDARD_CEF_MAPPING[key]:
                 artifact["cef"][dest] = alert[key]
@@ -105,7 +104,7 @@ def prepare_artifact(alert, config, container_id=None):
 
     # CEF Data type mappings for "contains"
     artifact["cef_types"] = dict()
-    for key in CEF_TYPES_MAPPING.keys():
+    for key in CEF_TYPES_MAPPING:
         artifact["cef_types"][key] = CEF_TYPES_MAPPING[key]
 
     return artifact

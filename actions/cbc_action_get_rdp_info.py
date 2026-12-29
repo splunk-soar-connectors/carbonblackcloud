@@ -14,7 +14,6 @@ import phantom.app as phantom
 from actions import BaseAction
 from utils.cbc_live_query import LiveQuery
 
-
 SQL_QUERY = """SELECT processes.pid,
                    processes.name,
                    processes.cmdline,

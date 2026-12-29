@@ -15,7 +15,6 @@ from cbc_sdk.platform import Device
 from actions import BaseAction
 from utils.cbc_live_query import LiveQuery
 
-
 WINDOWS_SQL_QUERY = """SELECT TYPE, USER, tty, HOST, datetime(TIME, 'unixepoch', 'localtime') AS TIME,
                        pid, sid, registry_hive FROM logged_in_users;"""
 LINUX_MAC_SQL_QUERY = """SELECT TYPE, USER, tty, HOST, datetime(TIME, 'unixepoch', 'localtime') AS TIME,

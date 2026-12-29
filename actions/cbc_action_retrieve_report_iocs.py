@@ -34,9 +34,9 @@ class RetrieveIOCAction(BaseAction):
     def _get_report(self):
         """Retrieve iocs from a report"""
         report = None
-        if self.param.get("feed_id", None) and self.param.get("watchlist_id", None):
-            raise ValueError("You should provide either feed_id or watchlist_id.")
-        elif not (self.param.get("feed_id", None) or self.param.get("watchlist_id", None)):
+        if (self.param.get("feed_id", None) and self.param.get("watchlist_id", None)) or not (
+            self.param.get("feed_id", None) or self.param.get("watchlist_id", None)
+        ):
             raise ValueError("You should provide either feed_id or watchlist_id.")
         elif self.param.get("feed_id", None):
             # There is no filtering by ID, so grab all reports in a feed and filter manually
