@@ -39,7 +39,7 @@ class ExecuteCommandAction(BaseAction):
         device_id = self.param.get("device_id", "")
         work_dir = self.param.get("work_dir", None)
         timeout = self.param.get("timeout", 30)
-        if "command_line" not in self.param.keys():
+        if "command_line" not in self.param:
             return {"success": False, "details": "No command_line provided"}
         commandline = self.param["command_line"]
 

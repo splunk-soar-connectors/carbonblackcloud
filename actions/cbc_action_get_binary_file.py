@@ -36,7 +36,7 @@ class GetBinaryFileAction(BaseAction):
     def _get_file(self):
         """Get Binary File UBS action."""
         result = {"success": False, "details": ""}
-        if "file_hash" not in self.param.keys():
+        if "file_hash" not in self.param:
             return {"success": False, "details": "No file_hash provided"}
 
         file_hash = self.param["file_hash"]

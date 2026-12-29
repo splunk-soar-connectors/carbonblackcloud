@@ -34,7 +34,7 @@ class GetFileAction(BaseAction):
     def _get_file(self):
         """Get File Live Response action."""
         device_id = self.param.get("device_id", "")
-        if "file_name" not in self.param.keys():
+        if "file_name" not in self.param:
             return {"success": False, "details": "No file_name provided"}
 
         filename = self.param["file_name"]

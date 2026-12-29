@@ -43,7 +43,7 @@ class NormalizeArtifactAction(BaseAction):
             return result
 
         # Check for input parameters
-        if "artifact_id" not in self.param.keys() or "raw" not in self.param.keys():
+        if "artifact_id" not in self.param or "raw" not in self.param:
             result["success"] = False
             result["details"] = "artifact_id or raw parameters not supplied"
             return result
