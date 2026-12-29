@@ -48,7 +48,9 @@ def validate_ubs_download_url(download_url):
         raise ValueError("Carbon Black Cloud returned an invalid UBS download URL")
 
     addresses = socket.getaddrinfo(parsed.hostname, port or 443, type=socket.SOCK_STREAM)
-    if not addresses or any(not ipaddress.ip_address(address[4][0]).is_global for address in addresses):
+    if not addresses or any(
+        not ipaddress.ip_address(address[4][0]).is_global for address in addresses
+    ):
         raise ValueError("Carbon Black Cloud returned a non-public download URL")
 
     return download_url

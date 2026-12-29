@@ -45,7 +45,9 @@ class CreateFeedAction(BaseAction):
         feed_summary = self.param.get("feed_summary")
         feed_category = self.param.get("feed_category")
         try:
-            builder = Feed.create(self.cbc, feed_name, feed_provider_url, feed_summary, feed_category)
+            builder = Feed.create(
+                self.cbc, feed_name, feed_provider_url, feed_summary, feed_category
+            )
             feed = builder.build()
             feed = feed.save()
             self.action_result.add_data(feed._info)

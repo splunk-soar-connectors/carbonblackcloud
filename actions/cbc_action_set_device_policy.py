@@ -54,7 +54,9 @@ class SetDevicePolicyAction(BaseAction):
                 try:
                     policy = self.cbc.select(Policy, policy_id)
                     if policy_name and policy.name != policy_name:
-                        result["details"] = f"Policy ID and policy name mismatch, Set Device Policy action with policy ID {policy_id}"
+                        result["details"] = (
+                            f"Policy ID and policy name mismatch, Set Device Policy action with policy ID {policy_id}"
+                        )
                         self.connector.debug_print(result["details"])
 
                 # Exception due to Policy select error
@@ -69,7 +71,9 @@ class SetDevicePolicyAction(BaseAction):
                 # Exception due to Policy select error
                 except IndexError:
                     self.connector.error_print(traceback.format_exc())
-                    result["details"] = f"Could not get device policy - no such policy {policy_name}"
+                    result["details"] = (
+                        f"Could not get device policy - no such policy {policy_name}"
+                    )
                     result["success"] = False
                     return result
                 except Exception as e:

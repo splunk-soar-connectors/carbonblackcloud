@@ -43,7 +43,9 @@ class ExecuteCommandAction(BaseAction):
             return {"success": False, "details": "No command_line provided"}
         commandline = self.param["command_line"]
 
-        self.connector.debug_print(f"execute command Live Response action with parameters {self.param}")
+        self.connector.debug_print(
+            f"execute command Live Response action with parameters {self.param}"
+        )
         result = {"success": False, "details": f"Could not execute command for {device_id}."}
 
         if device_id:
@@ -58,7 +60,11 @@ class ExecuteCommandAction(BaseAction):
                     return result
                 try:
                     stdout = lr_session.create_process(
-                        commandline, wait_for_output=True, wait_timeout=timeout, wait_for_completion=True, working_directory=work_dir
+                        commandline,
+                        wait_for_output=True,
+                        wait_timeout=timeout,
+                        wait_for_completion=True,
+                        working_directory=work_dir,
                     )
                 except TimeoutError:
                     self.connector.error_print(traceback.format_exc())
@@ -71,7 +77,11 @@ class ExecuteCommandAction(BaseAction):
                     result["details"] = f"Could not execute command {commandline}: {e}"
                     return result
 
-                result_data = {"device_id": device_id, "command_line": commandline, "stdout": stdout}
+                result_data = {
+                    "device_id": device_id,
+                    "command_line": commandline,
+                    "stdout": stdout,
+                }
                 self.action_result.add_data(result_data)
                 result["success"], result["details"] = True, "Command successfully executed"
             except Exception as e:

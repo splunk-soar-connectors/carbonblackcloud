@@ -38,21 +38,35 @@ class ListWindowsPersistenceLocationsAction(BaseAction):
             return checks
 
         device_id = self.param.get("device_id", "")
-        self.connector.debug_print(f"List windows persistence locations action with parameters {self.param}")
-        result = {"success": False, "details": f"Could not glist windows persistence locations for {device_id}."}
+        self.connector.debug_print(
+            f"List windows persistence locations action with parameters {self.param}"
+        )
+        result = {
+            "success": False,
+            "details": f"Could not glist windows persistence locations for {device_id}.",
+        }
         if device_id == "":
-            result = {"success": False, "details": "Could not list windows persistence locations, missing device_id."}
+            result = {
+                "success": False,
+                "details": "Could not list windows persistence locations, missing device_id.",
+            }
             return result
 
         live_query = LiveQuery(self.cbc)
-        results = live_query.run(SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - Windows Persistence Locations")
+        results = live_query.run(
+            SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - Windows Persistence Locations"
+        )
         result = {"success": live_query.success, "details": live_query.message}
         if not live_query.success:
             return result
 
         for res in results:
             if res["status"] == "matched":
-                data = {"path": res["fields"]["path"], "name": res["fields"]["name"], "source": res["fields"]["source"]}
+                data = {
+                    "path": res["fields"]["path"],
+                    "name": res["fields"]["name"],
+                    "source": res["fields"]["source"],
+                }
                 self.action_result.add_data(data)
 
         return result

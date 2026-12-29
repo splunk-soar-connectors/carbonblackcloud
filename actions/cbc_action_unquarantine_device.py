@@ -49,7 +49,10 @@ class UnquarantineAction(BaseAction):
                     self.connector.debug_print(result["details"])
                 else:
                     device.quarantine(False)
-                    result["success"], result["details"] = True, "Device unquarantined successfully."
+                    result["success"], result["details"] = (
+                        True,
+                        "Device unquarantined successfully.",
+                    )
             except Exception as e:
                 self.connector.error_print(traceback.format_exc())
                 result["details"] = f"Could not unquarantine {device_id} - {e}."

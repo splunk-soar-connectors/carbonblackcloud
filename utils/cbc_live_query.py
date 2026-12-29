@@ -33,7 +33,9 @@ class LiveQuery:
         try:
             output = []
             if run_name:
-                run_query = self.cbc.select(Run).where(query).device_ids([int(device_id)]).name(run_name)
+                run_query = (
+                    self.cbc.select(Run).where(query).device_ids([int(device_id)]).name(run_name)
+                )
             else:
                 run_query = self.cbc.select(Run).where(query).device_ids([int(device_id)])
             res_query = run_query.submit()

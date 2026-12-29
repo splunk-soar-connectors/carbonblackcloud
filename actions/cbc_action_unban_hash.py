@@ -42,17 +42,30 @@ class UnbanHashAction(BaseAction):
 
         try:
             if process_hash:
-                overrides = self.cbc.select(ReputationOverride).where(process_hash).set_override_list("BLACK_LIST").set_override_type("SHA256")
+                overrides = (
+                    self.cbc.select(ReputationOverride)
+                    .where(process_hash)
+                    .set_override_list("BLACK_LIST")
+                    .set_override_type("SHA256")
+                )
                 if len(overrides) == 0:
                     self.connector.error_print(f"There was no record for {process_hash}.")
-                    result["success"], result["details"] = True, f"The process {process_hash} was not banned."
+                    result["success"], result["details"] = (
+                        True,
+                        f"The process {process_hash} was not banned.",
+                    )
                 elif len(overrides) > 1:
                     self.connector.error_print(f"There are multiple records for {process_hash}.")
                     result["details"] = f"There are multiple records for {process_hash}."
                 else:
                     overrides[0].delete()
-                    self.connector.debug_print(f"Successfully deleted the record for {process_hash}.")
-                    result["success"], result["details"] = True, f"Hash {process_hash} was unbanned."
+                    self.connector.debug_print(
+                        f"Successfully deleted the record for {process_hash}."
+                    )
+                    result["success"], result["details"] = (
+                        True,
+                        f"Hash {process_hash} was unbanned.",
+                    )
             else:
                 result["details"] = "Missing process hash."
                 self.connector.error_print(result["details"])

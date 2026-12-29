@@ -64,7 +64,10 @@ class RetrieveIOCAction(BaseAction):
             report = self._get_report()
             for ioc in report.iocs_v2:
                 self.action_result.add_data(ioc)
-            result = {"success": True, "details": f"Successfully retrieved iocs for report {report.id}"}
+            result = {
+                "success": True,
+                "details": f"Successfully retrieved iocs for report {report.id}",
+            }
         except Exception as e:
             self.connector.error_print(traceback.format_exc())
             result = {"success": False, "details": f"Could not retrieve iocs for report - {e}"}

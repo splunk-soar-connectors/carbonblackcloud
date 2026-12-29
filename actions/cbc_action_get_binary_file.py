@@ -55,7 +55,9 @@ class GetBinaryFileAction(BaseAction):
                 result["details"] = f"Could not find file in UBS: {e}"
                 return result
             try:
-                response = requests.get(validate_ubs_download_url(download_url), timeout=60, allow_redirects=False)
+                response = requests.get(
+                    validate_ubs_download_url(download_url), timeout=60, allow_redirects=False
+                )
                 if 300 <= response.status_code < 400:
                     raise ValueError("Carbon Black Cloud download redirects are not allowed")
                 response.raise_for_status()
@@ -66,13 +68,19 @@ class GetBinaryFileAction(BaseAction):
                 result["details"] = f"Could not fetch file: {e}"
                 return result
 
-            status = Vault.create_attachment(file_contents, self.connector.get_container_id(), file_name=binary.original_filename)
+            status = Vault.create_attachment(
+                file_contents, self.connector.get_container_id(), file_name=binary.original_filename
+            )
             if not status.get("succeeded", False):
                 result["success"] = False
                 result["details"] = "Could not create vault"
                 return result
 
-            result_data = {"file_hash": file_hash, "vault_id": status.get("vault_id", None), "file_name": binary.original_filename}
+            result_data = {
+                "file_hash": file_hash,
+                "vault_id": status.get("vault_id", None),
+                "file_name": binary.original_filename,
+            }
 
             self.action_result.add_data(result_data)
             result["success"], result["details"] = True, "File successfully retrieved"

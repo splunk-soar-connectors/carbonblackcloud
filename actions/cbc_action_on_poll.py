@@ -51,9 +51,13 @@ class OnPollAction(BaseAction):
             artifact_limit = self.param.get("artifact_count", -1)
             alerts_limit = max(container_limit, artifact_limit)
             if alerts_limit > 0:
-                self.connector.save_progress(f"Ingesting up to {alerts_limit} alerts from {start_time} to {end_time}")
+                self.connector.save_progress(
+                    f"Ingesting up to {alerts_limit} alerts from {start_time} to {end_time}"
+                )
             else:
-                self.connector.save_progress(f"Ingesting alerts from {start_time!s} to {end_time!s}")
+                self.connector.save_progress(
+                    f"Ingesting alerts from {start_time!s} to {end_time!s}"
+                )
 
             completed = False
             alerts_list = []
@@ -64,7 +68,9 @@ class OnPollAction(BaseAction):
                 try:
                     alerts = (
                         self.cbc.select(Alert)
-                        .add_time_criteria("backend_update_timestamp", start=cb_start_time, end=cb_end_time)
+                        .add_time_criteria(
+                            "backend_update_timestamp", start=cb_start_time, end=cb_end_time
+                        )
                         .add_criteria("type", self._determine_alert_types())
                         .set_minimum_severity(config["min_severity"])
                     )
@@ -94,15 +100,29 @@ class OnPollAction(BaseAction):
                         container = self._prepare_alert_container(alert._info)
                         status, message, container_id = self.connector.save_container(container)
                         container["id"] = container_id
-                        self.connector.debug_print(f"Saved container {status}/{message}/{container_id}")
+                        self.connector.debug_print(
+                            f"Saved container {status}/{message}/{container_id}"
+                        )
                     except Exception:
-                        self.connector.error_print(f"Error creating container: {traceback.format_exc()}")
-                        self.connector.save_progress(f"Error creating container: {traceback.format_exc()}")
+                        self.connector.error_print(
+                            f"Error creating container: {traceback.format_exc()}"
+                        )
+                        self.connector.save_progress(
+                            f"Error creating container: {traceback.format_exc()}"
+                        )
                     else:
-                        if container and status == phantom.APP_SUCCESS and message != "Duplicate container found":
-                            artifact = prepare_artifact(alert._info, config, container_id=container_id)
+                        if (
+                            container
+                            and status == phantom.APP_SUCCESS
+                            and message != "Duplicate container found"
+                        ):
+                            artifact = prepare_artifact(
+                                alert._info, config, container_id=container_id
+                            )
                             self.connector.save_artifact(artifact)
-                            self.connector.save_progress(f"Created container {container_id} successfully")
+                            self.connector.save_progress(
+                                f"Created container {container_id} successfully"
+                            )
 
                 result["success"] = True
                 result["details"] = f"Polling complete. Found {len(alerts_list)} alerts."

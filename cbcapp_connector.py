@@ -79,7 +79,10 @@ class CarbonBlackCloudSplunkSoarAppConnector(BaseConnector):
         for field in PATH_IDENTIFIER_FIELDS:
             if field in params and not PATH_IDENTIFIER_PATTERN.fullmatch(str(params[field])):
                 action_result = self.add_action_result(ActionResult(dict(params)))
-                return action_result.set_status(phantom.APP_ERROR, f"Invalid {field}: expected an identifier without path syntax")
+                return action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"Invalid {field}: expected an identifier without path syntax",
+                )
 
         # Get the action that we are supposed to execute for this App Run
         action_id = self.get_action_identifier()
@@ -312,7 +315,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None

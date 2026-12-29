@@ -63,7 +63,9 @@ def prepare_artifact(alert, config, container_id=None):
         process_name = ",{}".format(alert["process_name"])
     else:
         process_name = ""
-    artifact["name"] = "CBC {} - {}{}".format(alert.get("type", ""), alert.get("device_name"), process_name)
+    artifact["name"] = "CBC {} - {}{}".format(
+        alert.get("type", ""), alert.get("device_name"), process_name
+    )
     if "reason" in alert.keys():
         reason = alert["reason"]
     else:

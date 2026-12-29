@@ -45,7 +45,10 @@ class QuarantineAction(BaseAction):
             try:
                 device = self.cbc.select(Device, device_id)
                 if device.quarantined:
-                    result["success"], result["details"] = True, "The device is already quarantined."
+                    result["success"], result["details"] = (
+                        True,
+                        "The device is already quarantined.",
+                    )
                     self.connector.debug_print(result["details"])
                 else:
                     device.quarantine(True)

@@ -48,11 +48,16 @@ class GetClearedEventlogsAction(BaseAction):
         self.connector.debug_print(f"Get cleared eventlogs action with parameters {self.param}")
         result = {"success": False, "details": f"Could not get cleared eventlogs for {device_id}."}
         if device_id == "":
-            result = {"success": False, "details": "Could not get cleared eventlogs, missing device_id."}
+            result = {
+                "success": False,
+                "details": "Could not get cleared eventlogs, missing device_id.",
+            }
             return result
 
         live_query = LiveQuery(self.cbc)
-        results = live_query.run(SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - Cleared Event Logs")
+        results = live_query.run(
+            SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - Cleared Event Logs"
+        )
         result = {"success": live_query.success, "details": live_query.message}
         if not live_query.success:
             return result

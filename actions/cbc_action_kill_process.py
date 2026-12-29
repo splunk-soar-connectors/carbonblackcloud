@@ -52,7 +52,9 @@ class KillProcessAction(BaseAction):
 
         device_id = self.param.get("device_id", "")
 
-        self.connector.debug_print(f"Kill Process Live Response action with parameters {self.param}")
+        self.connector.debug_print(
+            f"Kill Process Live Response action with parameters {self.param}"
+        )
         result = {"success": False, "details": f"Could not kill process for {device_id}."}
 
         if device_id:
@@ -101,7 +103,11 @@ class KillProcessAction(BaseAction):
                     processes = lr_session.list_processes()
                     for process in processes:
                         # We have process name match, kill the process
-                        if proc_name is not None and proc_name in process["process_path"] and process["process_pid"] not in pid_list:
+                        if (
+                            proc_name is not None
+                            and proc_name in process["process_path"]
+                            and process["process_pid"] not in pid_list
+                        ):
                             self._kill_pid(
                                 lr_session,
                                 device_id,

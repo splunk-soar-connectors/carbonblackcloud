@@ -61,8 +61,13 @@ class GetProcessMetadataAction(BaseAction):
                     "device_os": process_details.get("device_os"),
                     "device_policy": process_details.get("device_policy"),
                 }
-                self.action_result.add_data({"raw_details": process_details, "details": process_info})
-                result["success"], result["details"] = True, f"Successfully retrieved metadata for {process_guid}."
+                self.action_result.add_data(
+                    {"raw_details": process_details, "details": process_info}
+                )
+                result["success"], result["details"] = (
+                    True,
+                    f"Successfully retrieved metadata for {process_guid}.",
+                )
             except Exception as e:
                 result["details"] = f"Could not get process metadata for {process_guid} - {e}."
                 self.connector.error_print(traceback.format_exc())

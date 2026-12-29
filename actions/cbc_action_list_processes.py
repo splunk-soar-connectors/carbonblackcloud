@@ -33,7 +33,9 @@ class ListProcessesAction(BaseAction):
     def _list_processes(self):
         """List Processes Live Response action."""
         device_id = self.param.get("device_id", "")
-        self.connector.debug_print(f"List Processes Live Response action with parameters {self.param}")
+        self.connector.debug_print(
+            f"List Processes Live Response action with parameters {self.param}"
+        )
         result = {"success": False, "details": f"Could not get processes for {device_id}."}
 
         # generic checks
@@ -49,7 +51,10 @@ class ListProcessesAction(BaseAction):
 
                 for process in processes:
                     self.action_result.add_data(process)
-                result["success"], result["details"] = True, "List Processes successfully retrieved."
+                result["success"], result["details"] = (
+                    True,
+                    "List Processes successfully retrieved.",
+                )
             except Exception as e:
                 self.connector.error_print(traceback.format_exc())
                 result["details"] = f"Could not get processes for {device_id} - {e}."

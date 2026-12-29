@@ -82,7 +82,9 @@ class NormalizeArtifactAction(BaseAction):
             else:
                 result["success"] = False
 
-            result["details"] = "Could not delete original artifact, data duplication possible " + str(artifact_id)
+            result["details"] = (
+                "Could not delete original artifact, data duplication possible " + str(artifact_id)
+            )
             return result
 
         if success == phantom.APP_SUCCESS:

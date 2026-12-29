@@ -56,7 +56,9 @@ class GetRDPInfoAction(BaseAction):
             return result
 
         live_query = LiveQuery(self.cbc)
-        results = live_query.run(SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - RDP Connection Information")
+        results = live_query.run(
+            SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - RDP Connection Information"
+        )
         result = {"success": live_query.success, "details": live_query.message}
         if not live_query.success:
             return result

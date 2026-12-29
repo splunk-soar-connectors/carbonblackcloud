@@ -49,14 +49,21 @@ class GetScheduledTaskAction(BaseAction):
             return checks
 
         device_id = self.param.get("device_id", "")
-        self.connector.debug_print(f"Get scheduled task created action with parameters {self.param}")
+        self.connector.debug_print(
+            f"Get scheduled task created action with parameters {self.param}"
+        )
 
         if device_id == "":
-            result = {"success": False, "details": "Could not get scheduled task created, missing device_id."}
+            result = {
+                "success": False,
+                "details": "Could not get scheduled task created, missing device_id.",
+            }
             return result
 
         live_query = LiveQuery(self.cbc)
-        results = live_query.run(SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - Scheduled Task Created")
+        results = live_query.run(
+            SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - Scheduled Task Created"
+        )
         result = {"success": live_query.success, "details": live_query.message}
         if not live_query.success:
             return result

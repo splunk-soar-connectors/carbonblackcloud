@@ -63,13 +63,19 @@ class GetFileAction(BaseAction):
                     result["success"] = False
                     result["details"] = f"Could not get file contents - {e}"
                     return result
-                status = Vault.create_attachment(file_contents, self.connector.get_container_id(), file_name=filename)
+                status = Vault.create_attachment(
+                    file_contents, self.connector.get_container_id(), file_name=filename
+                )
                 if not status.get("succeeded", False):
                     result["success"] = False
                     result["details"] = "Could not create vault"
                     return result
 
-                result_data = {"device_id": device_id, "vault_id": status.get("vault_id", None), "file_name": filename}
+                result_data = {
+                    "device_id": device_id,
+                    "vault_id": status.get("vault_id", None),
+                    "file_name": filename,
+                }
                 self.action_result.add_data(result_data)
                 result["success"], result["details"] = True, "File successfully retrieved"
             except Exception as e:

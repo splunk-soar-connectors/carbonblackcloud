@@ -47,18 +47,32 @@ class ListLoggedUsersAction(BaseAction):
         self.connector.debug_print(f"List logged in users action with parameters {self.param}")
         result = {"success": False, "details": f"Could not list logged in users for {device_id}."}
         if device_id == "":
-            result = {"success": False, "details": "Could not list logged in users, missing device_id."}
+            result = {
+                "success": False,
+                "details": "Could not list logged in users, missing device_id.",
+            }
             return result
 
         live_query = LiveQuery(self.cbc)
         device = self.cbc.select(Device, device_id)
         os = device._info.get("os")
         if os == "WINDOWS":
-            results = live_query.run(WINDOWS_SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - List Logged in Users (Windows)")
+            results = live_query.run(
+                WINDOWS_SQL_QUERY,
+                device_id,
+                run_name="Splunk SOAR CBC App - List Logged in Users (Windows)",
+            )
         elif (os == "MAC") or (os == "LINUX"):
-            results = live_query.run(LINUX_MAC_SQL_QUERY, device_id, run_name="Splunk SOAR CBC App - List Logged in Users (MacOS/Linux)")
+            results = live_query.run(
+                LINUX_MAC_SQL_QUERY,
+                device_id,
+                run_name="Splunk SOAR CBC App - List Logged in Users (MacOS/Linux)",
+            )
         else:
-            result = {"success": False, "details": f"Could not list logged in users, {os} is not supported."}
+            result = {
+                "success": False,
+                "details": f"Could not list logged in users, {os} is not supported.",
+            }
             return result
 
         result = {"success": live_query.success, "details": live_query.message}
@@ -78,7 +92,9 @@ class ListLoggedUsersAction(BaseAction):
                     "registry_hive": res["fields"]["registry_hive"],
                 }
                 if (os == "MAC") or (os == "LINUX"):
-                    data.update({"process_name": res["fields"]["name"], "cmdline": res["fields"]["cmdline"]})
+                    data.update(
+                        {"process_name": res["fields"]["name"], "cmdline": res["fields"]["cmdline"]}
+                    )
                 else:
                     data.update({"process_name": "", "cmdline": ""})
                 self.action_result.add_data(data)

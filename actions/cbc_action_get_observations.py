@@ -68,7 +68,9 @@ class GetObservationsAction(BaseAction):
                         }
                         self.action_result.add_data({"raw_details": obs._info, "details": obs_info})
                     result["success"] = True
-                    result["details"] = f"Successfully retrieved {len(observations)} observations for {alert_id}."
+                    result["details"] = (
+                        f"Successfully retrieved {len(observations)} observations for {alert_id}."
+                    )
             else:
                 result["details"] = "Missing alert id."
                 self.connector.error_print(result["details"])

@@ -12,7 +12,13 @@
 import datetime
 
 import phantom.app as phantom
-from cbc_sdk.errors import ConnectionError, CredentialError, ObjectNotFoundError, TimeoutError, UnauthorizedError
+from cbc_sdk.errors import (
+    ConnectionError,
+    CredentialError,
+    ObjectNotFoundError,
+    TimeoutError,
+    UnauthorizedError,
+)
 from cbc_sdk.platform import Alert
 
 from actions import BaseAction
@@ -44,7 +50,9 @@ class CheckConnectivityAction(BaseAction):
             timestamp = datetime.datetime.utcnow()
             start_time = f"{timestamp.isoformat()}Z"
             end_time = start_time
-            alerts = self.cbc.select(Alert).add_time_criteria("backend_update_timestamp", start=start_time, end=end_time)
+            alerts = self.cbc.select(Alert).add_time_criteria(
+                "backend_update_timestamp", start=start_time, end=end_time
+            )
             _ = len(alerts)
         except (UnauthorizedError, CredentialError):
             result["success"] = False
