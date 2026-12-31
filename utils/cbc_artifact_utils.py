@@ -70,16 +70,16 @@ def prepare_artifact(alert, config, container_id=None):
     else:
         reason = ""
     artifact["description"] = f"{reason} Artifact added by CBC"
-    if "type" in alert.keys():
+    if "type" in alert:
         artifact["type"] = alert["type"]
-    if "backend_timestamp" in alert.keys():
+    if "backend_timestamp" in alert:
         artifact["start_time"] = alert["backend_timestamp"]
-    if "backend_update_timestamp" in alert.keys():
+    if "backend_update_timestamp" in alert:
         artifact["end_time"] = alert["backend_update_timestamp"]
 
-    if "id" in alert.keys():
+    if "id" in alert:
         artifact["source_data_identifier"] = alert["id"]
-    elif "event_id" in alert.keys():
+    elif "event_id" in alert:
         artifact["source_data_identifier"] = alert["event_id"]
     else:
         artifact["source_data_identifier"] = "None"
@@ -87,19 +87,19 @@ def prepare_artifact(alert, config, container_id=None):
     # Standard CEF fields - https://docs.microsoft.com/en-us/azure/sentinel/cef-name-mapping
     artifact["cef"] = dict()
     for key in STANDARD_CEF_MAPPING:
-        if key in alert.keys():
+        if key in alert:
             for dest in STANDARD_CEF_MAPPING[key]:
                 artifact["cef"][dest] = alert[key]
 
     # Custom fields - if really needed
-    if "id" in alert.keys():
+    if "id" in alert:
         artifact["cef"]["alertId"] = alert["id"]
 
     # _raw contents also available to conform to what Splunk App ingests from SIEM
     artifact["cef"]["_raw"] = json.dumps(alert)
 
     # Also put the alert fields inside the artifact
-    for key in alert.keys():
+    for key in alert:
         artifact["cef"][key] = alert[key]
 
     # CEF Data type mappings for "contains"

@@ -181,9 +181,9 @@ class OnPollAction(BaseAction):
         container["start_time"] = alert["backend_timestamp"]
         container["status"] = "new"
         container["ingest_app_id"] = self.connector.get_app_id()
-        if "reason" in alert.keys():
+        if "reason" in alert:
             container["description"] = alert["reason"]
-        elif "reason_code" in alert.keys():
+        elif "reason_code" in alert:
             # Watchlist alerts have no reason field
             container["description"] = alert["reason_code"]
         else:
