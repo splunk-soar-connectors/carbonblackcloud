@@ -7,7 +7,7 @@
     "logo": "images/cbcapp.svg",
     "logo_dark": "images/cbcapp-dark.svg",
     "product_name": "Carbon Black Cloud",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "VMware",
     "contributors": [
@@ -20,7 +20,7 @@
     "utctime_updated": "2026-12-30T05:48:47.791203Z",
     "package_name": "phantom_cbcapp",
     "main_module": "cbcapp_connector.py",
-    "min_phantom_version": "6.1.1",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "cbc_url": {

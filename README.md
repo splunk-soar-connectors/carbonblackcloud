@@ -4,7 +4,7 @@ Publisher: VMware <br>
 Connector Version: 2.1.0 <br>
 Product Vendor: VMware <br>
 Product Name: Carbon Black Cloud <br>
-Minimum Product Version: 6.1.1
+Minimum Product Version: 7.0.0
 
 Carbon Black Cloud App for Splunk SOAR
 
