@@ -37,7 +37,6 @@ from importlib import import_module
 import phantom.app as phantom
 
 # Usage of the consts file is recommended
-# from carbonblackcloudsplunksoaraoo_consts import *
 import requests
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
