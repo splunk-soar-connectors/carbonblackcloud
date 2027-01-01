@@ -34,7 +34,7 @@ class KillProcessAction(BaseAction):
         """LR action - kill by PID"""
         try:
             killed = lr_session.kill_process(process_pid)
-        except:
+        except BaseException:
             killed = False
         data = {
             "device_id": device_id,

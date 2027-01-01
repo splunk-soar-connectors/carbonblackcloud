@@ -55,7 +55,7 @@ class LiveQuery:
             self.success = True
             return output
 
-        except:
+        except BaseException:
             self.message = "LiveQuery run error: "
             self.message += traceback.format_exc()
             self.success = False

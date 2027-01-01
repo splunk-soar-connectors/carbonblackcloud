@@ -67,7 +67,7 @@ class NormalizeArtifactAction(BaseAction):
         # Recreate the artifact based on the _raw attribute
         try:
             raw = json.loads(_raw)
-        except:
+        except BaseException:
             result["success"] = False
             exc = traceback.format_exc()
             result["details"] = f"Invalid JSON data in raw parameter: {exc}"
